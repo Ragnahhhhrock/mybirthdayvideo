@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a birthday video | My Birthday Video</title>
+<meta name="description" content="Drop in your photos, add a name and age, and get a bouncy birthday video ready to share. Free, runs in your browser.">
+<link rel="canonical" href="https://mybirthdayvideo.com/make/">
+<meta name="theme-color" content="#FFE14D">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mybirthdayvideo.com/make/">
+<meta property="og:title" content="Make a birthday video | My Birthday Video">
+<meta property="og:description" content="Make a birthday video from your photos in a minute. Free, runs in your browser.">
+<meta property="og:image" content="https://mybirthdayvideo.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mybirthdayvideo.com/assets/twitter-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&amp;family=Inter:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" style="color:inherit;text-decoration:none">My Birthday Video</a>
+  <a class="donate" id="donate" href="#" target="_blank" rel="noopener">Buy us a cupcake</a>
+</header>
+
+<div class="thanks" id="thanks" role="status" hidden>Thank you for the cupcake! It helps keep this free.</div>
+
+<main>
+  <section class="hero">
+    <h1>Turn your photos into a birthday video.</h1>
+    <p>Add photos, a name and an age. Get a bouncy, confetti-filled video for Stories, group chats or the big screen. Everything stays on your device.</p>
+  </section>
+
+  <div class="layout">
+    <div class="controls">
+      <section class="card">
+        <h2>1. Photos</h2>
+        <label class="drop" id="drop">
+          <input type="file" id="files" accept="image/*" multiple>
+          <span class="drop-big">Tap to add photos</span>
+          <span class="drop-small">or drag them here · 3 to 40 works best</span>
+        </label>
+        <div class="row">
+          <button type="button" class="ghost" id="sortDate">Sort by date</button>
+          <button type="button" class="ghost" id="shuffle">Shuffle</button>
+          <button type="button" class="ghost" id="clearAll">Clear</button>
+        </div>
+        <ul class="thumbs" id="thumbs" aria-label="Your photos"></ul>
+        <p class="hint" id="thumbHint">Use the arrows to reorder. Add a caption if you like.</p>
+      </section>
+
+      <section class="card">
+        <h2>2. Details</h2>
+        <div class="grid2">
+          <label>Name<input type="text" id="name" maxlength="24" placeholder="Sam" autocomplete="off"></label>
+          <label>Age<input type="number" id="age" min="1" max="120" placeholder="30" inputmode="numeric"></label>
+        </div>
+        <label>Closing message
+          <textarea id="message" rows="2" maxlength="120" placeholder="Wishing you the best year yet!"></textarea>
+        </label>
+        <label>Seconds per photo <output id="perOut">3.0</output>
+          <input type="range" id="per" min="2" max="6" step="0.5" value="3">
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>3. Music</h2>
+        <div class="seg" role="radiogroup" aria-label="Music">
+          <label><input type="radio" name="music" value="birthday" checked><span>Happy Birthday</span></label>
+          <label><input type="radio" name="music" value="file"><span>My own track</span></label>
+          <label><input type="radio" name="music" value="none"><span>No music</span></label>
+        </div>
+        <input type="file" id="audioFile" accept="audio/*" hidden>
+        <p class="hint" id="audioName"></p>
+        <p class="hint">Narration is coming soon in the paid plan.</p>
+      </section>
+    </div>
+
+    <div class="stage">
+      <div class="seg formats" role="radiogroup" aria-label="Video shape" id="formats"></div>
+      <div class="screen" id="screen">
+        <canvas id="canvas" width="720" height="1280"></canvas>
+        <div class="empty" id="empty">Add a photo to see your video</div>
+      </div>
+      <div class="transport">
+        <button type="button" class="play" id="play" aria-label="Play">Play</button>
+        <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Preview position">
+        <span class="time" id="time">0:00</span>
+      </div>
+
+      <section class="card export">
+        <h2>4. Get your video</h2>
+        <div class="row">
+          <button type="button" class="primary" id="exportOne">Make this video</button>
+          <button type="button" class="ghost" id="exportAll">Make all 3 shapes</button>
+        </div>
+        <div class="progress" id="progress" hidden><div class="bar" id="bar"></div><span id="progressText"></span></div>
+        <p class="hint">Videos record in real time, so a 40 second video takes about 40 seconds. Keep this tab open and on screen.</p>
+        <ul class="results" id="results"></ul>
+        <p class="warn" id="unsupported" hidden>This browser can't record video. Try Chrome, Edge, Safari 16+ or Firefox on a computer or recent phone.</p>
+      </section>
+
+      <section class="card upsell">
+        <h2>Free plan</h2>
+        <p>Your videos carry a small "Made with mybirthdayvideo.com" badge. Watermark-free videos, AI captions and AI narration are coming soon.</p>
+        <button type="button" class="ghost" id="notify" disabled>Remove watermark · coming soon</button>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Photos never leave your device. © My Birthday Video</p>
+</footer>
+
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>

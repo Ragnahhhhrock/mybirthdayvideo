@@ -12,7 +12,7 @@ Turn photos into a birthday video in the browser. Live at https://mybirthdayvide
 
     python3 -m http.server 8080
 
-Then open http://localhost:8080 (ES modules need a server; opening the file directly won't work).
+Then open http://localhost:8080 for the homepage and http://localhost:8080/make/ for the app (ES modules need a server; opening the file directly won't work).
 
 ## Settings
 
@@ -23,7 +23,8 @@ Edit `js/config.js`:
 
 ## Layout
 
-- `index.html`, `css/style.css`: page
+- `index.html`: marketing homepage; `css/tokens.css`, `css/site.css`: design system (see `DESIGN.md`, live at `/design/`)
+- `make/index.html`, `css/style.css`: the app
 - `js/render.js`: Confetti Pop animation (one function of time, shared by preview and export)
 - `js/audio.js`: synthesised "Happy Birthday" music, or the user's own track
 - `js/export.js`: records canvas + audio to MP4 (WebM fallback)

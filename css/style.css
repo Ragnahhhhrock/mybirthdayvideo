@@ -1,7 +1,3 @@
-:root{
-  --yellow:#FFE14D; --pink:#FF3D8B; --pink-ink:#C8115F; --blue:#2546F0; --ink:#1A1036; --cream:#FFF8E1; --white:#fff;
-  --r:18px;
-}
 *{box-sizing:border-box}
 [hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%}

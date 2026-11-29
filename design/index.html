@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confetti Pop design system | My Birthday Video</title>
+<meta name="description" content="Colour, type, spacing and components for My Birthday Video.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&amp;family=Inter:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32">My Birthday Video</a>
+  <nav class="nav" aria-label="Main"><a href="#color">Colour</a><a href="#type">Type</a><a href="#shape">Shape</a><a href="#components">Components</a></nav>
+</div></header>
+
+<main>
+<section class="wrap" style="padding-bottom:0">
+  <span class="eyebrow">Design system</span>
+  <h1 style="font-size:var(--fs-h1)">Confetti Pop</h1>
+  <p class="lead" style="font-size:var(--fs-lead);max-width:640px;margin-top:12px">Bright, bouncy and a little loud. Flat colour, thick ink outlines and hard offset shadows, like stickers on a party banner. Tokens live in <code class="code">css/tokens.css</code>.</p>
+</section>
+
+<section id="color"><div class="wrap">
+  <h2>Colour</h2>
+  <p class="hint" style="margin:8px 0 24px">Ink is the only text and border colour. Pink and the accents are for decoration; anything carrying white text uses Pink Ink.</p>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:var(--yellow)"></div><div class="meta"><strong>Yellow</strong><br><code>--yellow #FFE14D</code><br>Header, screens, highlights</div></div>
+    <div class="sw"><div class="chip" style="background:var(--pink)"></div><div class="meta"><strong>Pink</strong><br><code>--pink #FF3D8B</code><br>Big display text, fills. Never small text</div></div>
+    <div class="sw"><div class="chip" style="background:var(--pink-ink)"></div><div class="meta"><strong>Pink Ink</strong><br><code>--pink-ink #C8115F</code><br>Primary buttons. 5.7:1 with white</div></div>
+    <div class="sw"><div class="chip" style="background:var(--blue)"></div><div class="meta"><strong>Pop Blue</strong><br><code>--blue #2546F0</code><br>Selected, links, focus ring</div></div>
+    <div class="sw"><div class="chip" style="background:var(--ink)"></div><div class="meta"><strong>Ink</strong><br><code>--ink #1A1036</code><br>Text, borders, shadows</div></div>
+    <div class="sw"><div class="chip" style="background:var(--cream)"></div><div class="meta"><strong>Cream</strong><br><code>--cream #FFF8E1</code><br>Page background</div></div>
+    <div class="sw"><div class="chip" style="background:var(--white)"></div><div class="meta"><strong>White</strong><br><code>--white #FFFFFF</code><br>Cards, inputs</div></div>
+    <div class="sw"><div class="chip" style="background:var(--mint)"></div><div class="meta"><strong>Mint</strong><br><code>--mint #27D3A2</code><br>Confetti accent</div></div>
+    <div class="sw"><div class="chip" style="background:var(--orange)"></div><div class="meta"><strong>Orange</strong><br><code>--orange #FF8A1F</code><br>Confetti accent</div></div>
+    <div class="sw"><div class="chip" style="background:var(--ink-soft)"></div><div class="meta"><strong>Ink Soft</strong><br><code>--ink-soft #4A3F6B</code><br>Hints, footers</div></div>
+    <div class="sw"><div class="chip" style="background:var(--danger)"></div><div class="meta"><strong>Danger</strong><br><code>--danger #8A1030</code><br>Warnings</div></div>
+  </div>
+</div></section>
+
+<section id="type" class="band"><div class="wrap">
+  <h2>Type</h2>
+  <p class="hint" style="margin:8px 0 24px">Fredoka for headings and big moments. Inter for everything you read.</p>
+  <div class="spec">
+    <div class="specrow"><span class="k">Display · Fredoka 700</span><span style="font:700 clamp(32px,6vw,64px)/1 var(--font-display)">Happy Birthday</span></div>
+    <div class="specrow"><span class="k">H2 · Fredoka 700</span><span style="font:700 var(--fs-h2)/1.1 var(--font-display)">Three steps. About a minute.</span></div>
+    <div class="specrow"><span class="k">H3 · Fredoka 600 22px</span><span style="font:600 var(--fs-h3)/1.2 var(--font-display)">Add your photos</span></div>
+    <div class="specrow"><span class="k">Lead · Inter 19px</span><span style="font-size:var(--fs-lead)">Get a bouncy, confetti-filled video.</span></div>
+    <div class="specrow"><span class="k">Body · Inter 16px</span><span>Drop in 3 to 40 photos and reorder by hand.</span></div>
+    <div class="specrow"><span class="k">Small · Inter 14px</span><span style="font-size:var(--fs-small)">Videos record in real time.</span></div>
+    <div class="specrow"><span class="k">Hint · Inter 13px</span><span class="hint">Use the arrows to reorder.</span></div>
+  </div>
+</div></section>
+
+<section id="shape"><div class="wrap">
+  <h2>Spacing, radius, shadow</h2>
+  <div class="spec" style="margin-top:24px">
+    <div class="specrow"><span class="k">Spacing (4px base)</span>
+      <span class="row" style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+        <span><div class="bar" style="width:4px"></div><span class="hint">s-1</span></span>
+        <span><div class="bar" style="width:8px"></div><span class="hint">s-2</span></span>
+        <span><div class="bar" style="width:12px"></div><span class="hint">s-3</span></span>
+        <span><div class="bar" style="width:16px"></div><span class="hint">s-4</span></span>
+        <span><div class="bar" style="width:24px"></div><span class="hint">s-6</span></span>
+        <span><div class="bar" style="width:32px"></div><span class="hint">s-8</span></span>
+        <span><div class="bar" style="width:48px"></div><span class="hint">s-12</span></span>
+        <span><div class="bar" style="width:64px"></div><span class="hint">s-16</span></span>
+      </span></div>
+    <div class="specrow"><span class="k">Radius</span>
+      <span style="display:flex;gap:16px;flex-wrap:wrap">
+        <span style="width:72px;height:72px;border:3px solid var(--ink);background:var(--yellow);border-radius:var(--r-sm)"></span>
+        <span style="width:72px;height:72px;border:3px solid var(--ink);background:var(--yellow);border-radius:var(--r-md)"></span>
+        <span style="width:72px;height:72px;border:3px solid var(--ink);background:var(--yellow);border-radius:var(--r)"></span>
+        <span style="width:72px;height:72px;border:3px solid var(--ink);background:var(--yellow);border-radius:var(--r-lg)"></span>
+        <span style="width:72px;height:72px;border:3px solid var(--ink);background:var(--yellow);border-radius:var(--r-pill)"></span>
+      </span><span class="hint">10 · 14 · 18 · 28 · pill. Cards 18, buttons pill.</span></div>
+    <div class="specrow"><span class="k">Border + shadow</span>
+      <span style="display:flex;gap:24px;flex-wrap:wrap;padding:8px">
+        <span style="width:72px;height:72px;border:3px solid var(--ink);background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow-sm)"></span>
+        <span style="width:72px;height:72px;border:3px solid var(--ink);background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow)"></span>
+        <span style="width:72px;height:72px;border:3px solid var(--ink);background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow-lg)"></span>
+      </span><span class="hint">3px ink border always. Shadows 3 / 5 / 8px, no blur.</span></div>
+  </div>
+</div></section>
+
+<section id="components" class="band"><div class="wrap">
+  <h2>Components</h2>
+  <div class="spec" style="margin-top:24px;gap:32px">
+    <div><h3>Buttons</h3>
+      <div class="row" style="margin-top:12px"><a class="btn primary" href="#components">Primary</a><a class="btn" href="#components">Ghost</a><a class="btn primary big" href="#components">Big primary</a><button class="btn" disabled style="opacity:.5">Disabled</button></div>
+      <p class="hint" style="margin-top:8px">Pill shape, 44px minimum height. One primary per view. Hover on ghost goes yellow, on primary goes ink.</p></div>
+    <div><h3>Pills</h3>
+      <div class="row" style="margin-top:12px"><span class="pill">Neutral</span><span class="pill yellow">Highlight</span><span class="pill blue">Coming soon</span></div></div>
+    <div><h3>Card</h3>
+      <div class="card" style="max-width:360px;margin-top:12px"><h3>Add your photos</h3><p>White, 3px ink border, 18px radius, 5px hard shadow.</p></div></div>
+    <div><h3>Field</h3>
+      <label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;margin-top:12px">Name<input class="demo-field" type="text" placeholder="Sam"></label>
+      <p class="hint" style="margin-top:8px">2px ink border, 12px radius, blue focus ring.</p></div>
+    <div><h3>Rules</h3>
+      <ul style="margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
+        <li>Text is Ink on Cream, White or Yellow. White text only on Pink Ink, Blue or Ink.</li>
+        <li>Every tappable thing is at least 44px tall.</li>
+        <li>Keep the 3px ink outline on anything that looks like a sticker.</li>
+        <li>Motion bounces, and stops for people who prefer reduced motion.</li>
+      </ul></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Confetti Pop · My Birthday Video</span><a href="/">Back to the homepage</a></div></footer>
+</body>
+</html>

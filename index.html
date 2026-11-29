@@ -3,111 +3,208 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Birthday Video — make a birthday video from your photos</title>
-<meta name="description" content="Drop in your photos, add a name and age, and get a bouncy birthday video ready to share. Free, runs in your browser.">
-<meta property="og:title" content="My Birthday Video">
-<meta property="og:description" content="Make a birthday video from your photos in a minute. Free, runs in your browser.">
+<title>My Birthday Video | Turn your photos into a birthday video</title>
+<meta name="description" content="Add photos, a name and an age, and get a bouncy birthday video for Stories, group chats or the big screen. Free, private and made right in your browser.">
+<link rel="canonical" href="https://mybirthdayvideo.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FFE14D">
+<meta name="author" content="My Birthday Video">
+
+<script>if(/[?&]thanks=/.test(location.search))location.replace("/make/"+location.search)</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Birthday Video">
+<meta property="og:url" content="https://mybirthdayvideo.com/">
+<meta property="og:title" content="My Birthday Video | Turn your photos into a birthday video">
+<meta property="og:description" content="Add photos, a name and an age. Get a bouncy, confetti-filled birthday video in minutes. Free and private.">
+<meta property="og:image" content="https://mybirthdayvideo.com/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="My Birthday Video: turn your photos into a birthday video. A yellow phone screen shows a big pink 30 and Happy Birthday.">
+<meta property="og:locale" content="en_AU">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="My Birthday Video | Turn your photos into a birthday video">
+<meta name="twitter:description" content="Add photos, a name and an age. Get a bouncy, confetti-filled birthday video in minutes. Free and private.">
+<meta name="twitter:image" content="https://mybirthdayvideo.com/assets/twitter-card.png">
+<meta name="twitter:image:alt" content="My Birthday Video: turn your photos into a birthday video. A yellow phone screen shows a big pink 30 and Happy Birthday.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "My Birthday Video",
+  "url": "https://mybirthdayvideo.com/",
+  "description": "Turn photos into a birthday video in your browser. Photos never leave your device.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any modern browser",
+  "image": "https://mybirthdayvideo.com/assets/og-image.png",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&amp;family=Inter:wght@400;600&amp;display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="top">
-  <div class="brand">My Birthday Video</div>
-  <a class="donate" id="donate" href="#" target="_blank" rel="noopener">Buy us a cupcake</a>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32">My Birthday Video</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn primary" href="/make/">Make a video</a>
+    </nav>
+  </div>
 </header>
 
-<div class="thanks" id="thanks" role="status" hidden>Thank you for the cupcake! It helps keep this free.</div>
-
-<main>
+<main id="main">
   <section class="hero">
-    <h1>Turn your photos into a birthday video.</h1>
-    <p>Add photos, a name and an age. Get a bouncy, confetti-filled video for Stories, group chats or the big screen. Everything stays on your device.</p>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Free birthday video maker</span>
+        <h1>Turn your photos into a <em>birthday video.</em></h1>
+        <p class="lead">Add photos, a name and an age. Get a bouncy, confetti-filled video for Stories, group chats or the big screen. No sign-up, and your photos stay on your device.</p>
+        <div class="cta-row">
+          <a class="btn primary big" href="/make/">Make my video</a>
+          <a class="btn" href="#how">See how it works</a>
+        </div>
+        <div class="trust">
+          <span class="pill yellow">Free to use</span>
+          <span class="pill">No sign-up</span>
+          <span class="pill">Private by design</span>
+        </div>
+      </div>
+      <div class="phone-wrap" aria-hidden="true">
+        <div class="phone">
+          <span class="dot" style="width:22px;height:22px;background:var(--blue);top:9%;left:12%"></span>
+          <span class="dot sq" style="width:18px;height:18px;background:var(--mint);top:16%;right:14%;animation-delay:-1s"></span>
+          <span class="dot" style="width:16px;height:16px;background:var(--orange);bottom:24%;left:9%;animation-delay:-2s"></span>
+          <span class="dot sq" style="width:20px;height:20px;background:var(--pink);bottom:30%;right:10%;animation-delay:-3s"></span>
+          <div class="photo"></div>
+          <div class="age">30</div>
+          <div class="hb">Happy Birthday, Sam!</div>
+          <span class="badge">Made with mybirthdayvideo.com</span>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <div class="layout">
-    <div class="controls">
-      <section class="card">
-        <h2>1. Photos</h2>
-        <label class="drop" id="drop">
-          <input type="file" id="files" accept="image/*" multiple>
-          <span class="drop-big">Tap to add photos</span>
-          <span class="drop-small">or drag them here · 3 to 40 works best</span>
-        </label>
-        <div class="row">
-          <button type="button" class="ghost" id="sortDate">Sort by date</button>
-          <button type="button" class="ghost" id="shuffle">Shuffle</button>
-          <button type="button" class="ghost" id="clearAll">Clear</button>
-        </div>
-        <ul class="thumbs" id="thumbs" aria-label="Your photos"></ul>
-        <p class="hint" id="thumbHint">Use the arrows to reorder. Add a caption if you like.</p>
-      </section>
-
-      <section class="card">
-        <h2>2. Details</h2>
-        <div class="grid2">
-          <label>Name<input type="text" id="name" maxlength="24" placeholder="Sam" autocomplete="off"></label>
-          <label>Age<input type="number" id="age" min="1" max="120" placeholder="30" inputmode="numeric"></label>
-        </div>
-        <label>Closing message
-          <textarea id="message" rows="2" maxlength="120" placeholder="Wishing you the best year yet!"></textarea>
-        </label>
-        <label>Seconds per photo <output id="perOut">3.0</output>
-          <input type="range" id="per" min="2" max="6" step="0.5" value="3">
-        </label>
-      </section>
-
-      <section class="card">
-        <h2>3. Music</h2>
-        <div class="seg" role="radiogroup" aria-label="Music">
-          <label><input type="radio" name="music" value="birthday" checked><span>Happy Birthday</span></label>
-          <label><input type="radio" name="music" value="file"><span>My own track</span></label>
-          <label><input type="radio" name="music" value="none"><span>No music</span></label>
-        </div>
-        <input type="file" id="audioFile" accept="audio/*" hidden>
-        <p class="hint" id="audioName"></p>
-        <p class="hint">Narration is coming soon in the paid plan.</p>
-      </section>
-    </div>
-
-    <div class="stage">
-      <div class="seg formats" role="radiogroup" aria-label="Video shape" id="formats"></div>
-      <div class="screen" id="screen">
-        <canvas id="canvas" width="720" height="1280"></canvas>
-        <div class="empty" id="empty">Add a photo to see your video</div>
+  <section id="how" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps. About a minute.</h2>
       </div>
-      <div class="transport">
-        <button type="button" class="play" id="play" aria-label="Play">Play</button>
-        <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Preview position">
-        <span class="time" id="time">0:00</span>
-      </div>
-
-      <section class="card export">
-        <h2>4. Get your video</h2>
-        <div class="row">
-          <button type="button" class="primary" id="exportOne">Make this video</button>
-          <button type="button" class="ghost" id="exportAll">Make all 3 shapes</button>
-        </div>
-        <div class="progress" id="progress" hidden><div class="bar" id="bar"></div><span id="progressText"></span></div>
-        <p class="hint">Videos record in real time, so a 40 second video takes about 40 seconds. Keep this tab open and on screen.</p>
-        <ul class="results" id="results"></ul>
-        <p class="warn" id="unsupported" hidden>This browser can't record video. Try Chrome, Edge, Safari 16+ or Firefox on a computer or recent phone.</p>
-      </section>
-
-      <section class="card upsell">
-        <h2>Free plan</h2>
-        <p>Your videos carry a small "Made with mybirthdayvideo.com" badge. Watermark-free videos, AI captions and AI narration are coming soon.</p>
-        <button type="button" class="ghost" id="notify" disabled>Remove watermark · coming soon</button>
-      </section>
+      <ol class="steps">
+        <li><div class="card"><h3>Add your photos</h3><p>Drop in 3 to 40 photos. Sort them by date, shuffle them, or reorder by hand. Add a caption to any photo.</p></div></li>
+        <li><div class="card"><h3>Say who it's for</h3><p>Type a name and an age, write a closing message and pick the music: Happy Birthday, your own track, or none.</p></div></li>
+        <li><div class="card"><h3>Get your video</h3><p>Preview it, then save it as a video file ready to post or send. Choose vertical, square or landscape.</p></div></li>
+      </ol>
     </div>
-  </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Why people like it</span>
+        <h2>Party energy, none of the faff.</h2>
+      </div>
+      <div class="features">
+        <div class="card"><h3>Your photos stay yours</h3><p>Everything is made in your browser. Photos are never uploaded to a server.</p></div>
+        <div class="card"><h3>Bouncy and bright</h3><p>The Confetti Pop style adds a big animated age counter, confetti and a closing message.</p></div>
+        <div class="card"><h3>Works anywhere</h3><p>Use it on a recent phone or a computer in Chrome, Edge, Safari 16+ or Firefox.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Three shapes</span>
+        <h2>Made to fit wherever it's going.</h2>
+        <p>Make one video or all three shapes in one go.</p>
+      </div>
+      <div class="formats">
+        <div class="fmt"><div class="box v">9:16</div>Vertical<br><span class="hint">Stories and Reels</span></div>
+        <div class="fmt"><div class="box s">1:1</div>Square<br><span class="hint">Feeds and group chats</span></div>
+        <div class="fmt"><div class="box h">16:9</div>Landscape<br><span class="hint">TVs and the big screen</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Plans</span>
+        <h2>Free to start.</h2>
+      </div>
+      <div class="plans">
+        <div class="card">
+          <h3>Free</h3>
+          <div class="price">$0</div>
+          <ul>
+            <li>Unlimited birthday videos</li>
+            <li>All three shapes</li>
+            <li>Happy Birthday music or your own track</li>
+            <li>A small "Made with mybirthdayvideo.com" badge</li>
+          </ul>
+          <a class="btn primary" href="/make/">Start free</a>
+        </div>
+        <div class="card plan-soon">
+          <h3>Plus <span class="pill blue">Coming soon</span></h3>
+          <ul>
+            <li>Remove the badge</li>
+            <li>AI captions and photo ordering</li>
+            <li>Voice recording, then AI narration</li>
+          </ul>
+          <p class="hint">Pricing isn't set yet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Questions</span>
+        <h2>Good to know.</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Are my photos uploaded anywhere?</summary><p>No. The video is built in your browser, so your photos stay on your device.</p></details>
+        <details><summary>How long does it take?</summary><p>Videos record in real time, so a 40 second video takes about 40 seconds. Keep the tab open and on screen while it records.</p></details>
+        <details><summary>Which browsers work?</summary><p>Chrome, Edge, Safari 16 or newer and Firefox, on a computer or a recent phone.</p></details>
+        <details><summary>Can I use my own music?</summary><p>Yes. Choose "My own track" and add an audio file, or pick the built-in Happy Birthday tune, or no music.</p></details>
+        <details><summary>What's the badge on free videos?</summary><p>Free videos carry a small "Made with mybirthdayvideo.com" badge. A paid plan to remove it is on the way.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Someone's birthday coming up?</h2>
+      <p>Make them something they'll replay.</p>
+      <a class="btn primary big" href="/make/">Make a birthday video</a>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <p>Photos never leave your device. © My Birthday Video</p>
+  <div class="wrap">
+    <span>Photos never leave your device. © My Birthday Video</span>
+    <a href="/design/">Design system</a>
+  </div>
 </footer>
-
-<script type="module" src="js/app.js"></script>
 </body>
 </html>
