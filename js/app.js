@@ -288,6 +288,7 @@ $('exportAll').addEventListener('click', () => runExport(Object.values(FORMATS))
 
 // ---------- Start ----------
 if (CONFIG.donateUrl) $('donate').href = CONFIG.donateUrl; else $('donate').hidden = true;
+if (new URLSearchParams(location.search).get('thanks')) $('thanks').hidden = false;
 if (!canExport() || pickType() === null) $('unsupported').hidden = false;
 buildFormats();
 setCanvasSize();

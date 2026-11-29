@@ -6,6 +6,7 @@ Turn photos into a birthday video in the browser. Live at https://mybirthdayvide
 - Formats: 9:16 vertical, 1:1 square, 16:9 landscape
 - Everything runs client-side. Photos never leave the device.
 - Free plan adds a small watermark badge to every video.
+- Donate button links to a Stripe Payment Link (customer chooses amount, suggested A$5).
 
 ## Run locally
 
