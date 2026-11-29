@@ -2,6 +2,7 @@ import { CONFIG } from './config.js';
 import { FORMATS, drawFrame, totalDuration } from './render.js';
 import { playMusic, decodeFile } from './audio.js';
 import { exportVideo, canExport, pickType } from './export.js';
+import { track } from './analytics.js';
 
 const $ = (id) => document.getElementById(id);
 const state = {
@@ -77,6 +78,7 @@ async function play() {
   playStart = ac.currentTime + 0.05;
   stopMusic = playMusic(ac, ac.destination, musicOpt(), playStart, dur - playFrom);
   state.playing = true;
+  track('preview_play', { format: state.format, photos: state.photos.length });
   $('play').textContent = 'Pause';
   $('play').setAttribute('aria-label', 'Pause');
   const tick = () => {
@@ -131,6 +133,7 @@ async function addFiles(fileList) {
       state.photos.push({ id: nextId++, name: f.name, bitmap, thumb: thumbUrl(bitmap), caption: '', modified: f.lastModified || 0 });
     } catch (e) { failed++; }
   }
+  if (files.length) track('photos_added', { count: files.length - failed, failed, total_photos: state.photos.length });
   if (failed) alert(`${failed} photo${failed > 1 ? 's' : ''} couldn't be opened (HEIC from some phones needs Safari, or convert to JPG).`);
   refresh();
 }
@@ -179,8 +182,9 @@ const drop = $('drop');
 ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
 ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
 drop.addEventListener('drop', (e) => addFiles(e.dataTransfer.files));
-$('sortDate').addEventListener('click', () => { state.photos.sort((a, b) => a.modified - b.modified); refresh(); });
+$('sortDate').addEventListener('click', () => { track('photos_sort'); state.photos.sort((a, b) => a.modified - b.modified); refresh(); });
 $('shuffle').addEventListener('click', () => {
+  track('photos_shuffle');
   for (let i = state.photos.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [state.photos[i], state.photos[j]] = [state.photos[j], state.photos[i]]; }
   refresh();
 });
@@ -196,6 +200,7 @@ document.querySelectorAll('input[name=music]').forEach((r) => r.addEventListener
   if (state.playing) stop();
   if (r.value === 'file') { $('audioFile').click(); if (!state.audioBuffer) { /* wait for pick */ } }
   state.music = r.value;
+  track('music_select', { music: r.value });
   $('audioName').textContent = r.value === 'file' && state.audioBuffer ? $('audioName').dataset.n || '' : '';
 }));
 $('audioFile').addEventListener('change', async (e) => {
@@ -223,7 +228,7 @@ function buildFormats() {
     r.type = 'radio'; r.name = 'fmt'; r.value = f.id; r.checked = i === 0;
     const s = document.createElement('span'); s.textContent = f.label; s.title = f.hint;
     l.append(r, s);
-    r.addEventListener('change', () => { if (state.playing) stop(); state.format = f.id; setCanvasSize(); paint(); });
+    r.addEventListener('change', () => { if (state.playing) stop(); state.format = f.id; track('format_select', { format: f.id }); setCanvasSize(); paint(); });
     wrap.append(l);
   });
 }
@@ -243,11 +248,12 @@ function addResult(blob, f) {
   const hint = document.createElement('span'); hint.className = 'hint'; hint.textContent = f.hint;
   const row = document.createElement('div'); row.className = 'row';
   const dl = document.createElement('a'); dl.className = 'btn main'; dl.href = url; dl.download = file; dl.textContent = 'Download';
+  dl.addEventListener('click', () => track('video_download', { format: f.id, file_type: ext(blob) }));
   row.append(dl);
   const fileObj = new File([blob], file, { type: blob.type });
   if (navigator.canShare && navigator.canShare({ files: [fileObj] })) {
     const sh = document.createElement('button'); sh.type = 'button'; sh.textContent = 'Share';
-    sh.addEventListener('click', () => navigator.share({ files: [fileObj], title: 'Happy Birthday!' }).catch(() => {}));
+    sh.addEventListener('click', () => { track('video_share', { format: f.id }); return navigator.share({ files: [fileObj], title: 'Happy Birthday!' }).catch(() => {}); });
     row.append(sh);
   }
   box.append(st, hint, row);
@@ -267,14 +273,18 @@ async function runExport(formats) {
   try {
     for (let i = 0; i < formats.length; i++) {
       const f = formats[i];
+      const t0 = performance.now();
+      track('video_export_start', { format: f.id, photos: state.photos.length, music: state.music, has_name: !!$('name').value.trim(), has_message: !!$('message').value.trim(), batch: formats.length > 1 });
       const label = `Recording ${f.label} (${i + 1} of ${formats.length})`;
       const blob = await exportVideo(project(), f, musicOpt(), (pr) => {
         $('bar').style.width = `${Math.round(pr * 100)}%`;
         $('progressText').textContent = `${label} · ${Math.round(pr * 100)}%`;
       });
       addResult(blob, f);
+      track('video_export_complete', { format: f.id, file_type: ext(blob), size_mb: Math.round(blob.size / 104857.6) / 10, seconds: Math.round((performance.now() - t0) / 1000), photos: state.photos.length });
     }
   } catch (e) {
+    track('video_export_error', { reason: e && e.message === 'audio-blocked' ? 'audio-blocked' : 'other' });
     alert(e && e.message === 'audio-blocked'
       ? 'Your browser blocked audio playback, which recording needs. Tap the button again.'
       : 'Something went wrong while recording. Please try again.');
@@ -288,8 +298,8 @@ $('exportAll').addEventListener('click', () => runExport(Object.values(FORMATS))
 
 // ---------- Start ----------
 if (CONFIG.donateUrl) $('donate').href = CONFIG.donateUrl; else $('donate').hidden = true;
-if (new URLSearchParams(location.search).get('thanks')) $('thanks').hidden = false;
-if (!canExport() || pickType() === null) $('unsupported').hidden = false;
+if (new URLSearchParams(location.search).get('thanks')) { $('thanks').hidden = false; track('donate_complete'); }
+if (!canExport() || pickType() === null) { $('unsupported').hidden = false; track('export_unsupported'); }
 buildFormats();
 setCanvasSize();
 refresh();

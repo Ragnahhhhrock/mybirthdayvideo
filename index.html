@@ -11,6 +11,9 @@
 <meta name="author" content="My Birthday Video">
 
 <script>if(/[?&]thanks=/.test(location.search))location.replace("/make/"+location.search)</script>
+<!-- Google tag (gtag.js). Google tag gateway on Cloudflare serves this from our own domain. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J80Z6BZ5DB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-J80Z6BZ5DB');</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -64,7 +67,7 @@
     <nav class="nav" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
-      <a class="btn primary" href="/make/">Make a video</a>
+      <a data-track="cta_click" data-track-location="header" class="btn primary" href="/make/">Make a video</a>
     </nav>
   </div>
 </header>
@@ -77,7 +80,7 @@
         <h1>Turn your photos into a <em>birthday video.</em></h1>
         <p class="lead">Add photos, a name and an age. Get a bouncy, confetti-filled video for Stories, group chats or the big screen. No sign-up, and your photos stay on your device.</p>
         <div class="cta-row">
-          <a class="btn primary big" href="/make/">Make my video</a>
+          <a data-track="cta_click" data-track-location="hero" class="btn primary big" href="/make/">Make my video</a>
           <a class="btn" href="#how">See how it works</a>
         </div>
         <div class="trust">
@@ -153,7 +156,7 @@
             <li>Happy Birthday music or your own track</li>
             <li>A small "Made with mybirthdayvideo.com" badge</li>
           </ul>
-          <a class="btn primary" href="/make/">Start free</a>
+          <a data-track="cta_click" data-track-location="pricing" class="btn primary" href="/make/">Start free</a>
         </div>
         <div class="card plan-soon">
           <h3>Plus <span class="pill blue">Coming soon</span></h3>
@@ -188,7 +191,7 @@
     <div class="wrap">
       <h2>Someone's birthday coming up?</h2>
       <p>Make them something they'll replay.</p>
-      <a class="btn primary big" href="/make/">Make a birthday video</a>
+      <a data-track="cta_click" data-track-location="footer_cta" class="btn primary big" href="/make/">Make a birthday video</a>
     </div>
   </section>
 </main>
@@ -197,9 +200,10 @@
   <div class="wrap">
     <span>Photos never leave your device. © My Birthday Video</span>
     <a href="/design/">Design system</a>
-    <a class="p30-badge" href="https://30products30days.com/u/malgordon/" target="_blank" rel="noopener"><img src="https://30products30days.com/brand/logos/launch-badge.svg" alt="Part of 30 Products in 30 Days" height="40"></a>
+    <a data-track="outbound_click" data-track-location="p30_badge" class="p30-badge" href="https://30products30days.com/u/malgordon/" target="_blank" rel="noopener"><img src="https://30products30days.com/brand/logos/launch-badge.svg" alt="Part of 30 Products in 30 Days" height="40"></a>
   </div>
 </footer>
+<script type="module" src="/js/analytics.js"></script>
 <script>
 (function(){var v=document.getElementById("demo");if(v&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){v.pause();v.removeAttribute("autoplay");v.setAttribute("controls","")}})();
 </script>
