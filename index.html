@@ -86,16 +86,9 @@
           <span class="pill">Private by design</span>
         </div>
       </div>
-      <div class="phone-wrap" aria-hidden="true">
-        <div class="phone">
-          <span class="dot" style="width:22px;height:22px;background:var(--blue);top:9%;left:12%"></span>
-          <span class="dot sq" style="width:18px;height:18px;background:var(--mint);top:16%;right:14%;animation-delay:-1s"></span>
-          <span class="dot" style="width:16px;height:16px;background:var(--orange);bottom:24%;left:9%;animation-delay:-2s"></span>
-          <span class="dot sq" style="width:20px;height:20px;background:var(--pink);bottom:30%;right:10%;animation-delay:-3s"></span>
-          <div class="photo"></div>
-          <div class="age">30</div>
-          <div class="hb">Happy Birthday, Sam!</div>
-          <span class="badge">Made with mybirthdayvideo.com</span>
+      <div class="phone-wrap">
+        <div class="demo-frame">
+          <video id="demo" class="demo-video" src="/assets/video/demo-happy-birthday-sam.mp4" poster="/assets/video/demo-poster.jpg" width="540" height="960" autoplay muted loop playsinline preload="metadata" aria-label="Short demo: add photos, type a name and age, and get a Happy Birthday Sam video"></video>
         </div>
       </div>
     </div>
@@ -207,5 +200,8 @@
     <a class="p30-badge" href="https://30products30days.com/u/malgordon/" target="_blank" rel="noopener"><img src="https://30products30days.com/brand/logos/launch-badge.svg" alt="Part of 30 Products in 30 Days" height="40"></a>
   </div>
 </footer>
+<script>
+(function(){var v=document.getElementById("demo");if(v&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){v.pause();v.removeAttribute("autoplay");v.setAttribute("controls","")}})();
+</script>
 </body>
 </html>
