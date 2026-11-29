@@ -31,7 +31,13 @@ export async function exportVideo(project, format, music, onProgress) {
 
   const stream = canvas.captureStream(30);
   const ac = new (window.AudioContext || window.webkitAudioContext)();
-  await ac.resume();
+  // The audio clock drives the recording. If the browser keeps it suspended
+  // (no recent tap), fail fast instead of hanging forever.
+  await Promise.race([ac.resume(), new Promise((r) => setTimeout(r, 1500))]);
+  if (ac.state !== 'running') {
+    ac.close();
+    throw new Error('audio-blocked');
+  }
   const dest = ac.createMediaStreamDestination();
   const hasAudio = music && music.kind !== 'none';
   if (hasAudio) stream.addTrack(dest.stream.getAudioTracks()[0]);

@@ -71,7 +71,8 @@ async function play() {
   const dur = totalDuration(p);
   if (state.t >= dur - 0.05) state.t = 0;
   ac = new (window.AudioContext || window.webkitAudioContext)();
-  await ac.resume();
+  await Promise.race([ac.resume(), new Promise((r) => setTimeout(r, 1500))]);
+  if (ac.state !== 'running') { ac.close().catch(() => {}); ac = null; return; }
   playFrom = state.t;
   playStart = ac.currentTime + 0.05;
   stopMusic = playMusic(ac, ac.destination, musicOpt(), playStart, dur - playFrom);
@@ -274,7 +275,9 @@ async function runExport(formats) {
       addResult(blob, f);
     }
   } catch (e) {
-    alert('Something went wrong while recording. Please try again.');
+    alert(e && e.message === 'audio-blocked'
+      ? 'Your browser blocked audio playback, which recording needs. Tap the button again.'
+      : 'Something went wrong while recording. Please try again.');
     console.error(e);
   }
   $('progress').hidden = true; $('bar').style.width = '0';
