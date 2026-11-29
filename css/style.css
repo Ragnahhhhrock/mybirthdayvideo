@@ -75,3 +75,6 @@ footer{text-align:center;padding:24px;font-size:13px;color:#4a3f6b}
   .screen canvas{max-height:56vh}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.p30-badge{display:inline-flex;align-items:center}
+.p30-badge img{height:40px;width:auto;display:block}

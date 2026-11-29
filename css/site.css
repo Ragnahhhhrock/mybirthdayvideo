@@ -133,3 +133,6 @@ footer a{color:var(--ink-soft)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }
+
+.p30-badge{display:inline-flex;align-items:center}
+.p30-badge img{height:40px;width:auto;display:block}
